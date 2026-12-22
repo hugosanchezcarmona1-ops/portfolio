@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVESTORIA 2.0 · Hugo Sánchez Carmona</title>
+<meta name="description" content="Explora 48 empresas ficticias y descubre cómo las unidades de medida cambian los grupos que encuentra K-means.">
+<link rel="canonical" href="https://hugosanchezcarmona1-ops.github.io/portfolio/investoria/">
+<link rel="alternate" hreflang="es" href="https://hugosanchezcarmona1-ops.github.io/portfolio/investoria/">
+<link rel="alternate" hreflang="en" href="https://hugosanchezcarmona1-ops.github.io/portfolio/en/investoria/">
+<meta property="og:title" content="INVESTORIA 2.0 · Hugo Sánchez Carmona">
+<meta property="og:description" content="Explora 48 empresas ficticias y descubre cómo las unidades de medida cambian los grupos que encuentra K-means.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hugosanchezcarmona1-ops.github.io/portfolio/assets/cover.png">
+<meta property="og:url" content="https://hugosanchezcarmona1-ops.github.io/portfolio/investoria/">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/demos.css">
+<script type="module" src="../js/case.mjs"></script>
+</head>
+<body data-page="investoria">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="wrap top" aria-label="Principal">
+<a class="brand" href="../"><img width="38" height="38" src="../assets/mark.svg" alt=""> <span>Hugo Sánchez<span class="surname"> Carmona</span></span></a>
+<div class="navlinks"><a href="../#projects">Proyectos</a><a href="../#about">Perfil</a></div>
+<a class="language" href="../en/investoria/" hreflang="en" aria-label="EN · View in English"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20"/></svg> EN</a>
+<a class="linkedin" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></header>
+<main id="main" class="wrap">
+<div class="trail"><a href="../#projects"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Proyectos</a><span> / </span>INVESTORIA 2.0</div>
+<section class="case-head"><div><p class="eyebrow">Análisis de datos &nbsp; / &nbsp; 02</p>
+<h1>¿Qué empresas se parecen?</h1><ul class="tech"><li>Python</li><li>Streamlit</li><li>K-means</li></ul></div><p>En este proyecto académico trabajé con series históricas del S&P 500 y perfiles de empresas. La demo permite experimentar con una decisión del análisis de grupos.</p></section>
+<section class="experiment" aria-labelledby="demo"><div class="demo-header"><div>
+<h2 id="demo">Agrupa empresas por ingresos y margen</h2><p>Desactiva la normalización y observa qué empresas cambian de grupo. Selecciona un punto para compararlo con la media de su grupo.</p></div>
+<a class="source" href="https://github.com/hugosanchezcarmona1-ops/portfolio/blob/main/docs/js/clustering.mjs"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Código <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div id="app"><p>Activa JavaScript para probar la demostración.</p></div>
+<p class="note">Recreación del análisis con empresas ficticias. Sin datos de mercado.</p></section>
+<section class="story"><div><h2>Dentro del proyecto</h2><div class="references"><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/tree/main/research#clustering">Método y reproducción <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/tree/main/tests">Pruebas del portfolio <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div><h3>El problema</h3><p>El panel académico permite consultar una empresa, explorar indicadores macroeconómicos y revisar resultados históricos de modelos supervisados. La vista de grupos plantea otra pregunta. ¿Qué empresas comparten características aunque pertenezcan a sectores distintos?</p><h3>Cómo lo resolví</h3><p>Separé la exploración de resultados guardados del entrenamiento. En esta versión pública, K-means se recalcula al instante. Si medimos ingresos en millones y margen en puntos porcentuales, la distancia puede quedar dominada por los ingresos. Estandarizar da a ambas variables una varianza de uno.</p><h3>Qué conviene comprobar</h3><p>El coeficiente de silueta resume la separación de los grupos según la distancia elegida. Compara distintos valores de k manteniendo la misma escala. Los datos son sintéticos y los grupos describen similitudes, sin pronosticar rentabilidades.</p></div></section>
+<a href="../biblioteca/" class="next"><span class="eyebrow">Siguiente proyecto</span><strong>Biblioteca 3D <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></strong></a>
+</main>
+<footer class="wrap"><span>Hugo Sánchez Carmona</span><div><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio">GitHub <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+</body></html>

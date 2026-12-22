@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Library · Hugo Sánchez Carmona</title>
+<meta name="description" content="Compare a keyword search engine with a multilingual model on 24 questions with known answers.">
+<link rel="canonical" href="https://hugosanchezcarmona1-ops.github.io/portfolio/en/biblioteca/">
+<link rel="alternate" hreflang="es" href="https://hugosanchezcarmona1-ops.github.io/portfolio/biblioteca/">
+<link rel="alternate" hreflang="en" href="https://hugosanchezcarmona1-ops.github.io/portfolio/en/biblioteca/">
+<meta property="og:title" content="3D Library · Hugo Sánchez Carmona">
+<meta property="og:description" content="Compare a keyword search engine with a multilingual model on 24 questions with known answers.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hugosanchezcarmona1-ops.github.io/portfolio/assets/cover-en.png">
+<meta property="og:url" content="https://hugosanchezcarmona1-ops.github.io/portfolio/en/biblioteca/">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="../../assets/demos.css">
+<script type="module" src="../../js/case.mjs"></script>
+</head>
+<body data-page="biblioteca">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap top" aria-label="Main">
+<a class="brand" href="../"><img width="38" height="38" src="../../assets/mark.svg" alt=""> <span>Hugo Sánchez<span class="surname"> Carmona</span></span></a>
+<div class="navlinks"><a href="../#projects">Projects</a><a href="../#about">About</a></div>
+<a class="language" href="../../biblioteca/" hreflang="es" aria-label="ES · Ver en español"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20"/></svg> ES</a>
+<a class="linkedin" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></header>
+<main id="main" class="wrap">
+<div class="trail"><a href="../#projects"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Projects</a><span> / </span>3D Library</div>
+<section class="case-head"><div><p class="eyebrow">Artificial intelligence &nbsp; / &nbsp; 03</p>
+<h1>Searching by meaning</h1><ul class="tech"><li>FastAPI</li><li>ChromaDB</li><li>MiniLM</li></ul></div><p>I built a visual library for searching and summarizing documents. To check source retrieval, I designed a two-method experiment with questions in Spanish and English.</p></section>
+<section class="experiment" aria-labelledby="demo"><div class="demo-header"><div>
+<h2 id="demo">Compare search results</h2><p>Pick a question and check the rank of the correct source. Try question 09 with Spanish queries and documents to see both methods fail.</p></div>
+<a class="source" href="https://github.com/hugosanchezcarmona1-ops/portfolio/blob/main/docs/js/retrieval.mjs"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div id="app"><p>Enable JavaScript to try the interactive demo.</p></div>
+<p class="note">Fictional texts and real precomputed MiniLM scores. BM25 runs in your browser.</p></section>
+<section class="story"><div><h2>Inside the project</h2><div class="references"><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/biblioteca-3d-rag">Original library <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/tree/main/research">Reproduce the experiment <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/tree/main/tests">Portfolio tests <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div><h3>The problem</h3><p>An answer may sound convincing when retrieval has supplied the wrong passage. I tested retrieval first, with one expected source per question. The original 3D interface organizes documents and lets readers explore their summaries.</p><h3>My approach</h3><p>In the library, FastAPI processes files, MiniLM turns passages into vectors and ChromaDB indexes them. Summaries extract sentences from the text. For this test I computed MiniLM similarities separately and compared them with BM25, which weights keyword matches.</p><h3>What to check</h3><p>With Spanish questions and documents, query 09 confuses an incorrect address with shipping. MiniLM puts the correct document ninth. I would review ambiguous queries with users before tuning. The 24 questions form a small, hand-authored test set.</p></div></section>
+<a href="../hub/" class="next"><span class="eyebrow">Next project</span><strong>Digital Future IA Hub <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></strong></a>
+</main>
+<footer class="wrap"><span>Hugo Sánchez Carmona</span><div><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio">GitHub <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+</body></html>

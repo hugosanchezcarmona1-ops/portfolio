@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM de reservas · Hugo Sánchez Carmona</title>
+<meta name="description" content="Descubre por qué 130 minutos de citas caben en un turno de dos horas y dónde queda un hueco libre.">
+<link rel="canonical" href="https://hugosanchezcarmona1-ops.github.io/portfolio/agenda/">
+<link rel="alternate" hreflang="es" href="https://hugosanchezcarmona1-ops.github.io/portfolio/agenda/">
+<link rel="alternate" hreflang="en" href="https://hugosanchezcarmona1-ops.github.io/portfolio/en/agenda/">
+<meta property="og:title" content="CRM de reservas · Hugo Sánchez Carmona">
+<meta property="og:description" content="Descubre por qué 130 minutos de citas caben en un turno de dos horas y dónde queda un hueco libre.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hugosanchezcarmona1-ops.github.io/portfolio/assets/cover.png">
+<meta property="og:url" content="https://hugosanchezcarmona1-ops.github.io/portfolio/agenda/">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/demos.css">
+<script type="module" src="../js/case.mjs"></script>
+</head>
+<body data-page="agenda">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="wrap top" aria-label="Principal">
+<a class="brand" href="../"><img width="38" height="38" src="../assets/mark.svg" alt=""> <span>Hugo Sánchez<span class="surname"> Carmona</span></span></a>
+<div class="navlinks"><a href="../#projects">Proyectos</a><a href="../#about">Perfil</a></div>
+<a class="language" href="../en/agenda/" hreflang="en" aria-label="EN · View in English"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20"/></svg> EN</a>
+<a class="linkedin" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></header>
+<main id="main" class="wrap">
+<div class="trail"><a href="../#projects"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Proyectos</a><span> / </span>CRM de reservas</div>
+<section class="case-head"><div><p class="eyebrow">Analítica operativa &nbsp; / &nbsp; 05</p>
+<h1>El coste de contar dos veces</h1><ul class="tech"><li>SQL</li><li>JavaScript</li><li>Cloudflare Workers</li></ul></div><p>En un piloto de CRM para una barbería trabajé con disponibilidad y reservas. Este ejemplo reconstruye un turno y permite comprobar cada minuto del informe de ocupación.</p></section>
+<section class="experiment" aria-labelledby="demo"><div class="demo-header"><div>
+<h2 id="demo">Calcula la ocupación real del turno</h2><p>Quita la cita B, que está dentro de otra. Después quita la C. ¿Cuánto tiempo recuperas en cada caso?</p></div>
+<a class="source" href="https://github.com/hugosanchezcarmona1-ops/portfolio/blob/main/docs/js/capacity.mjs"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Código <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div id="app"><p>Activa JavaScript para probar la demostración.</p></div>
+<p class="note">Turno ficticio de un puesto. Sin conexión con agendas reales.</p></section>
+<section class="story"><div><h2>Dentro del proyecto</h2><div class="references"><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/blob/main/occupancy.sql">Consulta SQLite <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/tree/main/tests">Pruebas del portfolio <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div><h3>El problema</h3><p>Una reserva puede empezar antes de abrir o terminar después de cerrar. Otra puede estar completamente dentro de ella. Si se suman sin más, la ocupación puede superar el 100 % y ocultar un hueco aprovechable.</p><h3>Cómo lo resolví</h3><p>En el piloto calculé disponibilidad a partir de intervalos de calendario sin necesitar los nombres de clientes. Aquí implementé dos soluciones equivalentes. JavaScript recorre los intervalos ordenados y SQL compara cada inicio con el mayor final anterior mediante una función de ventana.</p><h3>Qué conviene comprobar</h3><p>La consulta SQL conserva los puestos que solo tienen cancelaciones. Para decidir si una nueva cita cabe, hay que comprobar la duración de cada hueco, además del tiempo libre total. Un intervalo reservado tampoco acredita una venta.</p></div></section>
+<a href="../entrevista/" class="next"><span class="eyebrow">Siguiente proyecto</span><strong>¿Dónde lo demuestras? <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></strong></a>
+</main>
+<footer class="wrap"><span>Hugo Sánchez Carmona</span><div><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio">GitHub <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+</body></html>

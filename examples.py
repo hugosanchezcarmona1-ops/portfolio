@@ -1,13 +1,17 @@
 """Standalone portfolio examples with invented records. Python 3.9+."""
-from pathlib import Path
+
+import json
 import sqlite3
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 
 def occupancy():
     db = sqlite3.connect(":memory:")
     try:
-        return db.execute(Path(__file__).with_name("occupancy.sql").read_text()).fetchall()
+        return db.execute(
+            Path(__file__).with_name("occupancy.sql").read_text()
+        ).fetchall()
     finally:
         db.close()
 
@@ -17,7 +21,8 @@ def preview(catalog, sku, expected, replacement):
     matches = [title for key, title in catalog if key == sku]
     if len(matches) != 1 or matches[0] != expected:
         raise ValueError("Missing, ambiguous or outdated record")
-    if not replacement.strip() or replacement == expected:
+    replacement = replacement.strip()
+    if not replacement or replacement == expected:
         raise ValueError("Empty or unchanged title")
     root = ET.Element("preview", sku=sku)
     ET.SubElement(root, "before").text = expected
@@ -43,8 +48,15 @@ if __name__ == "__main__":
     for row in occupancy():
         print(*row, sep=" | ")
     print(preview([("P01", "Linen")], "P01", "Linen", "Linen & cotton"))
-    queries = [("returns", ["returns", "faq"]), ("delivery", ["faq", "delivery"]),
-               ("sizes", ["faq", "returns", "sizes"])]
-    for cutoff in (1, 2, 3):
+    folder = Path(__file__).parent / "docs" / "data"
+    corpus = json.loads((folder / "library.json").read_text(encoding="utf-8"))
+    scores = json.loads((folder / "cosines.json").read_text())["scores"]["es-es"]
+    ids = [row[0] for row in corpus["documents"]]
+    queries = [
+        (query[1], [key for _, key in sorted(zip(row, ids), key=lambda pair: -pair[0])])
+        for query, row in zip(corpus["queries"], scores)
+    ]
+    print("MiniLM retrieval · Spanish queries and passages")
+    for cutoff in (1, 3, 5):
         recall, mrr = evaluate(queries, cutoff)
         print(f"k={cutoff}  Recall={recall:.2%}  MRR={mrr:.3f}")

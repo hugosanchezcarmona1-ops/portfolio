@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking CRM · Hugo Sánchez Carmona</title>
+<meta name="description" content="Find out how 130 minutes of bookings fit into a two-hour shift and where a free slot remains.">
+<link rel="canonical" href="https://hugosanchezcarmona1-ops.github.io/portfolio/en/agenda/">
+<link rel="alternate" hreflang="es" href="https://hugosanchezcarmona1-ops.github.io/portfolio/agenda/">
+<link rel="alternate" hreflang="en" href="https://hugosanchezcarmona1-ops.github.io/portfolio/en/agenda/">
+<meta property="og:title" content="Booking CRM · Hugo Sánchez Carmona">
+<meta property="og:description" content="Find out how 130 minutes of bookings fit into a two-hour shift and where a free slot remains.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hugosanchezcarmona1-ops.github.io/portfolio/assets/cover-en.png">
+<meta property="og:url" content="https://hugosanchezcarmona1-ops.github.io/portfolio/en/agenda/">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="../../assets/demos.css">
+<script type="module" src="../../js/case.mjs"></script>
+</head>
+<body data-page="agenda">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap top" aria-label="Main">
+<a class="brand" href="../"><img width="38" height="38" src="../../assets/mark.svg" alt=""> <span>Hugo Sánchez<span class="surname"> Carmona</span></span></a>
+<div class="navlinks"><a href="../#projects">Projects</a><a href="../#about">About</a></div>
+<a class="language" href="../../agenda/" hreflang="es" aria-label="ES · Ver en español"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20"/></svg> ES</a>
+<a class="linkedin" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></header>
+<main id="main" class="wrap">
+<div class="trail"><a href="../#projects"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Projects</a><span> / </span>Booking CRM</div>
+<section class="case-head"><div><p class="eyebrow">Operations analytics &nbsp; / &nbsp; 05</p>
+<h1>The cost of double counting</h1><ul class="tech"><li>SQL</li><li>JavaScript</li><li>Cloudflare Workers</li></ul></div><p>I worked on availability and scheduling for a barbershop CRM pilot. Reconstruct a shift and check every minute in the occupancy report.</p></section>
+<section class="experiment" aria-labelledby="demo"><div class="demo-header"><div>
+<h2 id="demo">Calculate actual shift occupancy</h2><p>Remove booking B, which sits inside another booking. Then remove C. How much time do you recover each time?</p></div>
+<a class="source" href="https://github.com/hugosanchezcarmona1-ops/portfolio/blob/main/docs/js/capacity.mjs"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div id="app"><p>Enable JavaScript to try the interactive demo.</p></div>
+<p class="note">Fictional single-chair shift. No connection to live calendars.</p></section>
+<section class="story"><div><h2>Inside the project</h2><div class="references"><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/blob/main/occupancy.sql">SQLite query <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/tree/main/tests">Portfolio tests <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div><h3>The problem</h3><p>One booking can start before opening or end after closing. Another may sit entirely inside it. Simply adding them up can push occupancy above 100% and conceal an available slot.</p><h3>My approach</h3><p>In the pilot I calculated availability from calendar intervals without needing customer names. Here I implemented two equivalent solutions. JavaScript scans sorted intervals and SQL compares each start with the latest prior end using a window function.</p><h3>What to check</h3><p>The SQL query retains chairs with cancellations only. To decide whether a new appointment fits, check each gap as well as total free time. A booked interval alone does not establish a sale.</p></div></section>
+<a href="../entrevista/" class="next"><span class="eyebrow">Next project</span><strong>Where’s the evidence? <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></strong></a>
+</main>
+<footer class="wrap"><span>Hugo Sánchez Carmona</span><div><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio">GitHub <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+</body></html>

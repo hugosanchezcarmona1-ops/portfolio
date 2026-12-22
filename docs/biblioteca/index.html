@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca 3D · Hugo Sánchez Carmona</title>
+<meta name="description" content="Compara un buscador por palabras con un modelo multilingüe en 24 preguntas con respuesta conocida.">
+<link rel="canonical" href="https://hugosanchezcarmona1-ops.github.io/portfolio/biblioteca/">
+<link rel="alternate" hreflang="es" href="https://hugosanchezcarmona1-ops.github.io/portfolio/biblioteca/">
+<link rel="alternate" hreflang="en" href="https://hugosanchezcarmona1-ops.github.io/portfolio/en/biblioteca/">
+<meta property="og:title" content="Biblioteca 3D · Hugo Sánchez Carmona">
+<meta property="og:description" content="Compara un buscador por palabras con un modelo multilingüe en 24 preguntas con respuesta conocida.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hugosanchezcarmona1-ops.github.io/portfolio/assets/cover.png">
+<meta property="og:url" content="https://hugosanchezcarmona1-ops.github.io/portfolio/biblioteca/">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/demos.css">
+<script type="module" src="../js/case.mjs"></script>
+</head>
+<body data-page="biblioteca">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="wrap top" aria-label="Principal">
+<a class="brand" href="../"><img width="38" height="38" src="../assets/mark.svg" alt=""> <span>Hugo Sánchez<span class="surname"> Carmona</span></span></a>
+<div class="navlinks"><a href="../#projects">Proyectos</a><a href="../#about">Perfil</a></div>
+<a class="language" href="../en/biblioteca/" hreflang="en" aria-label="EN · View in English"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20"/></svg> EN</a>
+<a class="linkedin" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></header>
+<main id="main" class="wrap">
+<div class="trail"><a href="../#projects"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Proyectos</a><span> / </span>Biblioteca 3D</div>
+<section class="case-head"><div><p class="eyebrow">Inteligencia artificial &nbsp; / &nbsp; 03</p>
+<h1>Buscar por significado</h1><ul class="tech"><li>FastAPI</li><li>ChromaDB</li><li>MiniLM</li></ul></div><p>Construí una biblioteca visual para buscar y resumir documentos. Para comprobar si recupera la fuente correcta, preparé un experimento con dos buscadores y preguntas en español e inglés.</p></section>
+<section class="experiment" aria-labelledby="demo"><div class="demo-header"><div>
+<h2 id="demo">Compara los resultados de búsqueda</h2><p>Elige una pregunta y comprueba la posición de la fuente correcta. Prueba la pregunta 09 en español para ver un fallo de los dos métodos.</p></div>
+<a class="source" href="https://github.com/hugosanchezcarmona1-ops/portfolio/blob/main/docs/js/retrieval.mjs"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Código <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div id="app"><p>Activa JavaScript para probar la demostración.</p></div>
+<p class="note">Textos ficticios y puntuaciones reales precalculadas con MiniLM. BM25 se ejecuta en tu navegador.</p></section>
+<section class="story"><div><h2>Dentro del proyecto</h2><div class="references"><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/biblioteca-3d-rag">Biblioteca original <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/tree/main/research">Reproducir el experimento <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/tree/main/tests">Pruebas del portfolio <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div><h3>El problema</h3><p>Una respuesta puede sonar convincente aunque el buscador haya recuperado el fragmento equivocado. Por eso evalué primero la recuperación, con una fuente esperada por pregunta. La interfaz 3D del proyecto original organiza los documentos y permite explorar sus resúmenes.</p><h3>Cómo lo resolví</h3><p>En la biblioteca, FastAPI procesa los archivos, MiniLM convierte fragmentos en vectores y ChromaDB los indexa. El resumen selecciona frases del texto. Para esta prueba calculé por separado las similitudes con MiniLM y las comparé con BM25, que pondera las coincidencias de palabras.</p><h3>Qué conviene comprobar</h3><p>Con las preguntas y los textos en español, la consulta 09 confunde una dirección errónea con el envío. El documento correcto queda noveno con MiniLM. Revisaría consultas ambiguas con usuarios antes de ajustar el sistema. Las 24 preguntas son un conjunto de prueba pequeño y diseñado a mano.</p></div></section>
+<a href="../hub/" class="next"><span class="eyebrow">Siguiente proyecto</span><strong>Digital Future IA Hub <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></strong></a>
+</main>
+<footer class="wrap"><span>Hugo Sánchez Carmona</span><div><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio">GitHub <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+</body></html>

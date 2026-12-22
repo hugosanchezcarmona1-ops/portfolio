@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Future IA Hub · Hugo Sánchez Carmona</title>
+<meta name="description" content="Convierte seis mensajes de tres canales en una lista de contactos sin duplicados y con una próxima acción.">
+<link rel="canonical" href="https://hugosanchezcarmona1-ops.github.io/portfolio/hub/">
+<link rel="alternate" hreflang="es" href="https://hugosanchezcarmona1-ops.github.io/portfolio/hub/">
+<link rel="alternate" hreflang="en" href="https://hugosanchezcarmona1-ops.github.io/portfolio/en/hub/">
+<meta property="og:title" content="Digital Future IA Hub · Hugo Sánchez Carmona">
+<meta property="og:description" content="Convierte seis mensajes de tres canales en una lista de contactos sin duplicados y con una próxima acción.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hugosanchezcarmona1-ops.github.io/portfolio/assets/cover.png">
+<meta property="og:url" content="https://hugosanchezcarmona1-ops.github.io/portfolio/hub/">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/demos.css">
+<script type="module" src="../js/case.mjs"></script>
+</head>
+<body data-page="hub">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="wrap top" aria-label="Principal">
+<a class="brand" href="../"><img width="38" height="38" src="../assets/mark.svg" alt=""> <span>Hugo Sánchez<span class="surname"> Carmona</span></span></a>
+<div class="navlinks"><a href="../#projects">Proyectos</a><a href="../#about">Perfil</a></div>
+<a class="language" href="../en/hub/" hreflang="en" aria-label="EN · View in English"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20"/></svg> EN</a>
+<a class="linkedin" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></header>
+<main id="main" class="wrap">
+<div class="trail"><a href="../#projects"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Proyectos</a><span> / </span>Digital Future IA Hub</div>
+<section class="case-head"><div><p class="eyebrow">CRM comercial &nbsp; / &nbsp; 04</p>
+<h1>De la bandeja al seguimiento</h1><ul class="tech"><li>JavaScript</li><li>Python</li><li>CRM</li></ul></div><p>Desarrollé un CRM para que el equipo pueda retomar una conversación, saber qué se ha pedido y distinguir qué consultas requieren atención personal.</p></section>
+<section class="experiment" aria-labelledby="demo"><div class="demo-header"><div>
+<h2 id="demo">Procesa la bandeja de entrada</h2><p>Marca la primera conversación como revisada y avanza. Una nueva consulta de Alba la reabre. El último mensaje es un reintento y se descarta.</p></div>
+<a class="source" href="https://github.com/hugosanchezcarmona1-ops/portfolio/blob/main/docs/js/inbox.mjs"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Código <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div id="app"><p>Activa JavaScript para probar la demostración.</p></div>
+<p class="note">Simulación local con nombres inventados. No se envían mensajes.</p></section>
+<section class="story"><div><h2>Dentro del proyecto</h2><div class="references"><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/blob/main/inbox.py">Procesamiento en SQLite <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio/tree/main/tests">Pruebas del portfolio <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div><h3>El problema</h3><p>Cuando una conversación empieza en redes y el equipo también atiende correo, releer todas las bandejas para decidir a quién contestar es costoso. Además, una integración puede notificar dos veces el mismo evento.</p><h3>Cómo lo resolví</h3><p>En el Hub organicé conversaciones, fichas, etapas y próximas fechas. En la simulación separo dos decisiones. El identificador del evento permite descartar reintentos, mientras que el contacto agrupa mensajes distintos. Las solicitudes de precio y reuniones se reservan para una persona.</p><h3>Qué conviene comprobar</h3><p>Las reglas son explícitas y pueden fallar frente a la ironía o una intención ambigua. Esta demo distingue contactos por canal e identificador aunque tengan el mismo nombre. Incluí un ejemplo con SQLite que impide registrar dos veces el mismo evento. En producción también habría que gestionar eventos que llegan fuera de orden.</p></div></section>
+<a href="../agenda/" class="next"><span class="eyebrow">Siguiente proyecto</span><strong>CRM de reservas <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></strong></a>
+</main>
+<footer class="wrap"><span>Hugo Sánchez Carmona</span><div><a class="inline" href="https://github.com/hugosanchezcarmona1-ops/portfolio">GitHub <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="inline" href="https://www.linkedin.com/in/hugosanchezcarmona/">LinkedIn <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+</body></html>

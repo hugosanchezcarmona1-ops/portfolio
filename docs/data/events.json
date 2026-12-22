@@ -1,0 +1,50 @@
+[
+  {
+    "id": "e1",
+    "channel": "Instagram",
+    "sender": "a01",
+    "name": "Alba",
+    "es": "Necesito una web para mi tienda.",
+    "en": "I need a website for my shop."
+  },
+  {
+    "id": "e2",
+    "channel": "Facebook",
+    "sender": "b02",
+    "name": "Nico",
+    "es": "¿Qué precio tiene vuestra web?",
+    "en": "What is the price of a website?"
+  },
+  {
+    "id": "e3",
+    "channel": "Instagram",
+    "sender": "a01",
+    "name": "Alba",
+    "es": "¿Podemos tener una reunión mañana?",
+    "en": "Can we meet tomorrow?"
+  },
+  {
+    "id": "e4",
+    "channel": "Email",
+    "sender": "c03",
+    "name": "Mar",
+    "es": "He visto vuestro último trabajo.",
+    "en": "I saw your latest project."
+  },
+  {
+    "id": "e5",
+    "channel": "Instagram",
+    "sender": "a04",
+    "name": "Teo",
+    "es": "Busco automatizar pedidos.",
+    "en": "I want to automate orders."
+  },
+  {
+    "id": "e2",
+    "channel": "Facebook",
+    "sender": "b02",
+    "name": "Nico",
+    "es": "¿Qué precio tiene vuestra web?",
+    "en": "What is the price of a website?"
+  }
+]
