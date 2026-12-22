@@ -1,72 +1,47 @@
-# Hugo Sánchez Carmona
+[![Hugo Sánchez Carmona · Datos, software e IA aplicada · Abrir las seis demos](docs/assets/cover.png)](https://hugosanchezcarmona1-ops.github.io/portfolio/)
 
-[English version](EN.md) · [Probar una aplicación](https://hugosanchezcarmona1-ops.github.io/donde-lo-demuestras/) · [Ver las pruebas](test_examples.py)
+**[Abrir portfolio interactivo ↗](https://hugosanchezcarmona1-ops.github.io/portfolio/)** &nbsp; · &nbsp; [English version](EN.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/hugosanchezcarmona/)
 
-Trabajo entre e-commerce, datos e inteligencia artificial. En L’Oréal desarrollé FASART para convertir instrucciones de contenido en cambios estructurados. En otros proyectos he trabajado con agendas, documentos y series históricas. Aquí explico qué decisión resuelve cada herramienta y cómo comprobar su comportamiento.
+Soy **Hugo Sánchez Carmona**. En L’Oréal desarrollé herramientas para preparar contenido de e-commerce. También he trabajado en CRM, análisis de datos y búsqueda semántica. Aquí puedes probar las decisiones técnicas que hay detrás de seis proyectos, sin instalar nada ni crear una cuenta.
 
-| Si buscas un perfil de… | Empieza por | Qué puedes revisar |
-|---|---|---|
-| Data Analyst | [Ocupación de agenda](#agenda) e INVESTORIA | [Consulta SQL con funciones de ventana](occupancy.sql) |
-| Junior Software Engineer | [FASART y catálogos](#catalogos) | [Código Python](examples.py) y [validador CSV](https://github.com/hugosanchezcarmona1-ops/digitalfutureia-control-catalogos) |
-| AI Specialist | [Biblioteca 3D](#biblioteca) | [Buscador documental](https://github.com/hugosanchezcarmona1-ops/biblioteca-3d-rag) y evaluación de resultados |
+## Elige un recorrido
 
-<a id="agenda"></a>
-## ¿Cuánto tiempo queda libre en una barbería?
+[![Software · FASART](docs/assets/fasart.svg)](https://hugosanchezcarmona1-ops.github.io/portfolio/fasart/) | [![Datos · INVESTORIA](docs/assets/investoria.svg)](https://hugosanchezcarmona1-ops.github.io/portfolio/investoria/) | [![IA · Biblioteca 3D](docs/assets/biblioteca.svg)](https://hugosanchezcarmona1-ops.github.io/portfolio/biblioteca/)
+:-- | :-- | :--
+**[Software Engineer](https://hugosanchezcarmona1-ops.github.io/portfolio/?area=software#projects)** | **[Data Analyst](https://hugosanchezcarmona1-ops.github.io/portfolio/?area=data#projects)** | **[AI Specialist](https://hugosanchezcarmona1-ops.github.io/portfolio/?area=ai#projects)**
+Edita un brief, provoca un error y comprueba qué bloquea la exportación. | Cambia la escala de dos variables y observa cómo se reagrupan 48 empresas. | Compara dos buscadores y revisa una pregunta que ambos fallan.
 
-**CRM de reservas · Piloto · JavaScript, Cloudflare Workers, SQL**
+## Seis proyectos que puedes comprobar
 
-Una cita puede empezar antes de abrir o coincidir con otra. Sumar duraciones infla la ocupación. En el piloto de CRM trabajé con la disponibilidad de los profesionales y los intervalos ocupados del calendario. Para este ejemplo trasladé el cálculo a SQLite.
+| Proyecto | Prueba concreta | Código |
+| --- | --- | --- |
+| [FASART · L’Oréal](https://hugosanchezcarmona1-ops.github.io/portfolio/fasart/) | Convierte un brief en una página y XML. Cambia una referencia a `P99` y comprueba que la exportación se bloquea. | [Python](campaign.py) · [JavaScript](docs/js/catalog.mjs) |
+| [INVESTORIA 2.0](https://hugosanchezcarmona1-ops.github.io/portfolio/investoria/) | Varía el número de grupos y compara una empresa con su centroide. Exporta los resultados a CSV. | [K-means](docs/js/clustering.mjs) · [Verificación](research/check_clusters.py) |
+| [Biblioteca 3D](https://hugosanchezcarmona1-ops.github.io/portfolio/biblioteca/) | Contrasta BM25 con MiniLM en español e inglés. La consulta 09 muestra por qué la fuente correcta puede quedarse fuera. | [Modelo](research/encode.py) · [Evaluación](docs/js/retrieval.mjs) |
+| [Digital Future IA Hub](https://hugosanchezcarmona1-ops.github.io/portfolio/hub/) | Procesa seis eventos. Uno llega repetido y otro reabre una conversación. Quedan cinco mensajes únicos y cuatro contactos. | [SQLite](inbox.py) · [Reglas](docs/js/inbox.mjs) |
+| [CRM de reservas](https://hugosanchezcarmona1-ops.github.io/portfolio/agenda/) | Reconciliar las citas reduce la suma de 130 a 105 minutos ocupados. Queda libre la franja de 10:15 a 10:30. | [SQL](occupancy.sql) · [Intervalos](docs/js/capacity.mjs) |
+| [¿Dónde lo demuestras?](https://hugosanchezcarmona1-ops.github.io/portfolio/entrevista/) | Elige un perfil y contrasta una respuesta de entrevista con una implementación. | [Aplicación original](https://github.com/hugosanchezcarmona1-ops/donde-lo-demuestras) |
 
-En un turno de 09:00 a 11:00, las reservas del puesto A cubren de 09:00 a 10:15 y de 10:30 a 11:00. Una reserva corta dentro de la primera franja no debe abrir un hueco ficticio. Por eso [la consulta](occupancy.sql) compara cada inicio con el **mayor final anterior**, incluso si la cita inmediatamente anterior terminó antes.
+Las demostraciones utilizan datos ficticios. Los casos profesionales y académicos son recreaciones independientes. FASART usa un formato XML ilustrativo, sin plantillas internas ni conexión a Salesforce. Las cifras de esta página corresponden a los ejemplos y no representan resultados comerciales de terceros.
 
-| Puesto | Minutos ocupados | Libres | Ocupación |
-|---|---:|---:|---:|
-| A | 105 | 15 | 87,5 % |
-| B | 0 | 120 | 0 % |
+## Un resultado y su límite
 
-El puesto B solo tenía una cancelación. Conservarlo en el informe permite ver la capacidad disponible. La ocupación mide tiempo reservado y por sí sola no acredita ingresos.
+De 24 preguntas en español, **MiniLM encontró la fuente correcta entre las tres primeras en 23 casos y BM25 en 19**. Para una pregunta sobre una calle equivocada después del envío, los dos recuperaron primero textos que no resolvían el problema. [Ver preguntas, resultados, límites y reproducción](research/README.md).
 
-### INVESTORIA 2.0 · Análisis de datos y aprendizaje automático
+También están disponibles el [código de la Biblioteca 3D](https://github.com/hugosanchezcarmona1-ops/biblioteca-3d-rag), el [validador de catálogos CSV](https://github.com/hugosanchezcarmona1-ops/digitalfutureia-control-catalogos) y la [aplicación de entrevistas](https://hugosanchezcarmona1-ops.github.io/donde-lo-demuestras/).
 
-Proyecto académico en Python y Streamlit sobre empresas del S&P 500. La aplicación permite recorrer series históricas por compañía, consultar resultados de modelos supervisados con datos macroeconómicos y comparar grupos de empresas por características similares. Separé la consulta de resultados históricos del entrenamiento para que el panel pudiera abrirse sin recalcular los modelos. Los grupos describen semejanzas y las predicciones corresponden a una ejecución histórica.
+## Ejecutar en local
 
-<a id="catalogos"></a>
-## ¿Cómo cambiar una ficha sin sobrescribir una edición reciente?
-
-**FASART · L’Oréal · Python, Streamlit, XML, Salesforce Commerce Cloud**
-
-El equipo de e-commerce parte de un brief de contenido. FASART estructura esas instrucciones y genera XML para Salesforce Commerce Cloud. En un flujo relacionado de SEO para fichas de producto, distingo los atributos del catálogo de los componentes reutilizables de la biblioteca de contenidos. Un cambio en un componente compartido puede afectar a varias fichas.
-
-La [demostración independiente](examples.py) reproduce una decisión sencilla. Si el identificador aparece una sola vez y el título coincide con la versión revisada, genera una vista previa. Si alguien ha cambiado el título o hay dos coincidencias, se detiene.
-
-```xml
-<preview sku="P01"><before>Linen</before><after>Linen &amp; cotton</after></preview>
-```
-
-El formato es ficticio. Para probar otro control de calidad, el [validador de catálogos CSV](https://github.com/hugosanchezcarmona1-ops/digitalfutureia-control-catalogos) incluye una plantilla, ejemplos y pruebas.
-
-<a id="biblioteca"></a>
-## ¿Encuentra el buscador el documento correcto?
-
-**[Biblioteca 3D con RAG](https://github.com/hugosanchezcarmona1-ops/biblioteca-3d-rag) · FastAPI, ChromaDB, Sentence Transformers**
-
-La aplicación reúne documentos en una biblioteca visual, permite buscar por significado y exportar resúmenes. La pregunta que probaría antes de ajustar la generación es si el texto que contiene la respuesta llega al modelo.
-
-Preparé un [ejemplo de evaluación](examples.py) con tres consultas ficticias sobre devoluciones, entregas y tallas. Cada una tiene un documento relevante conocido. Con dos resultados por consulta, el buscador simulado encuentra dos de tres documentos (**Recall@2 = 66,7 %**). Aparecen en las posiciones 1 y 2. La tercera consulta aporta cero, así que **MRR@2 = (1 + ½ + 0) / 3 = 0,50**. Estas cifras ilustran el cálculo y no miden el rendimiento real de la biblioteca.
-
-## Dos herramientas para el trabajo diario
-
-**Digital Future IA Hub · CRM comercial.** Organicé la revisión de conversaciones, el alta de contactos y los seguimientos por fecha. Una consulta sobre una web puede clasificarse por palabras clave. Si incluye una negociación de precio, pasa a revisión humana. La ficha conserva el canal, la etapa y la próxima acción para que el equipo pueda retomar el caso.
-
-**[¿Dónde lo demuestras?](https://hugosanchezcarmona1-ops.github.io/donde-lo-demuestras/) · Preparación de entrevistas.** Cruza una oferta con un CV y propone preguntas para defender cada competencia con ejemplos. Pulsa **Probar con un ejemplo ficticio** para ver la diferencia entre mencionar SQL en un curso y explicar cómo se detectaron pedidos duplicados. [Código y versión sin conexión](https://github.com/hugosanchezcarmona1-ops/donde-lo-demuestras).
-
-## Reproducir los ejemplos
-
-Desde la carpeta del repositorio con Python 3.9 o posterior y SQLite 3.25 o posterior, sin instalar paquetes adicionales:
+Desde la raíz del repositorio con Python 3.9 o posterior, SQLite 3.25 o posterior y Node.js 20 o posterior. Las pruebas básicas no necesitan paquetes externos.
 
 ```sh
+python3 -m unittest
+node --test tests/*.test.mjs
+python3 campaign.py research/brief.txt
+python3 inbox.py
 python3 examples.py
-python3 -m unittest -v
+node research/report.mjs
+python3 -m http.server 8000 --directory docs --bind 127.0.0.1
 ```
 
-Los ejemplos están escritos para este portfolio y utilizan datos sintéticos. Los sistemas privados se describen a nivel funcional. Sus datos, código interno y accesos quedan fuera del repositorio.
+Abre [la web local](http://127.0.0.1:8000/). Consulta la [guía técnica](research/README.md) para reproducir los cálculos, regenerar el sitio o probar la interfaz.

@@ -1,40 +1,47 @@
-# Hugo Sánchez Carmona
+[![Hugo Sánchez Carmona · Data, software and applied AI · Open six interactive demos](docs/assets/cover-en.png)](https://hugosanchezcarmona1-ops.github.io/portfolio/en/)
 
-[Español](README.md) · [Try a live app](https://hugosanchezcarmona1-ops.github.io/donde-lo-demuestras/) · [Tests](test_examples.py)
+**[Explore the live portfolio ↗](https://hugosanchezcarmona1-ops.github.io/portfolio/en/)** &nbsp; · &nbsp; [Español](README.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/hugosanchezcarmona/)
 
-I build tools for e-commerce teams and work with operational data, document retrieval and machine learning. Below are three engineering decisions you can inspect in code. The examples use synthetic data and were written specifically for this portfolio.
+I’m **Hugo Sánchez Carmona**. At L’Oréal, I developed tools for e-commerce content. My other projects span customer operations, data analysis and semantic search. Try six engineering decisions in your browser without creating an account.
 
-## Data Analyst · Measuring capacity
+## Choose a path
 
-**Booking CRM pilot.** A barber has two hours available. A booking starts before opening, a shorter booking sits inside another, and a third overlaps. Adding durations overstates demand. My [SQLite example](occupancy.sql) clips each booking to the shift and tracks the latest end time across all preceding rows. This preserves the outer booking even when a nested one ends early.
+[![Software · FASART](docs/assets/fasart.svg)](https://hugosanchezcarmona1-ops.github.io/portfolio/en/fasart/) | [![Data · INVESTORIA](docs/assets/investoria.svg)](https://hugosanchezcarmona1-ops.github.io/portfolio/en/investoria/) | [![AI · 3D Library](docs/assets/biblioteca.svg)](https://hugosanchezcarmona1-ops.github.io/portfolio/en/biblioteca/)
+:-- | :-- | :--
+**[Software Engineer](https://hugosanchezcarmona1-ops.github.io/portfolio/en/?area=software#projects)** | **[Data Analyst](https://hugosanchezcarmona1-ops.github.io/portfolio/en/?area=data#projects)** | **[AI Specialist](https://hugosanchezcarmona1-ops.github.io/portfolio/en/?area=ai#projects)**
+Edit a brief, trigger an error and inspect what blocks the export. | Change feature scaling and watch 48 companies regroup. | Compare two search methods and inspect a question both miss.
 
-Chair A is booked for 105 of 120 minutes (87.5%). Chair B has only a cancellation. Keeping that row in the report makes the remaining two hours visible to the team.
+## Six projects to test
 
-**INVESTORIA 2.0.** This academic Python and Streamlit dashboard lets users explore S&P 500 company histories, inspect historical supervised learning results with macroeconomic indicators and compare descriptive clusters. The dashboard reads saved model outputs so readers can explore them without retraining. It makes no live forecasts.
+| Project | Try this | Source |
+| --- | --- | --- |
+| [FASART · L’Oréal](https://hugosanchezcarmona1-ops.github.io/portfolio/en/fasart/) | Turn a brief into a page preview and XML. Enter `P99` to see an unknown product block the export. | [Python](campaign.py) · [JavaScript](docs/js/catalog.mjs) |
+| [INVESTORIA 2.0](https://hugosanchezcarmona1-ops.github.io/portfolio/en/investoria/) | Vary the number of groups, compare a company to its centroid and export a CSV. | [K-means](docs/js/clustering.mjs) · [Independent check](research/check_clusters.py) |
+| [3D Library](https://hugosanchezcarmona1-ops.github.io/portfolio/en/biblioteca/) | Compare BM25 with MiniLM in Spanish and English. Inspect query 09 to see why retrieval can miss a necessary source. | [Encoder](research/encode.py) · [Evaluation](docs/js/retrieval.mjs) |
+| [Digital Future IA Hub](https://hugosanchezcarmona1-ops.github.io/portfolio/en/hub/) | Process six events including a retry and a follow-up. Five unique messages produce four contact records. | [SQLite](inbox.py) · [Rules](docs/js/inbox.mjs) |
+| [Booking CRM](https://hugosanchezcarmona1-ops.github.io/portfolio/en/agenda/) | Reconcile 130 booked minutes to 105 occupied minutes and locate a free slot from 10:15 to 10:30. | [SQL](occupancy.sql) · [Intervals](docs/js/capacity.mjs) |
+| [Where’s the evidence?](https://hugosanchezcarmona1-ops.github.io/portfolio/en/entrevista/) | Select a role and check an interview answer against the actual implementation. | [Original Spanish app](https://github.com/hugosanchezcarmona1-ops/donde-lo-demuestras) |
 
-## Junior Software Engineer · Protecting catalog edits
+The demos use fictional records. Professional and academic case studies are independent recreations. The sample XML uses a fictional schema without internal templates or a Salesforce connection. Figures on this page refer to the examples and do not measure business outcomes.
 
-**FASART at L’Oréal.** I developed a Python and Streamlit tool to turn content briefs into XML for Salesforce Commerce Cloud. Related product-page SEO work involved distinguishing product attributes from reusable content components. Editing a shared component can affect several pages.
+## One result and its limit
 
-The independent [XML preview](examples.py) checks for a unique product identifier and an exact match against the reviewed title. A stale title or duplicate identifier stops the change. The XML is illustrative. For a runnable catalog workflow, see my [CSV validator with sample files and tests](https://github.com/hugosanchezcarmona1-ops/digitalfutureia-control-catalogos).
+On 24 Spanish queries against Spanish passages, **MiniLM placed the correct source in the top three 23 times, compared with 19 for BM25**. Both missed a question about a street address after dispatch. [Inspect questions, results and methodology](research/README.md).
 
-**Digital Future IA Hub.** This CRM brings inbound conversations, contact records and follow-up dates together. Keyword rules help route enquiries. Pricing discussions require human review. The channel, stage and next action give another team member enough context to pick up the conversation.
-
-## AI Specialist · Evaluating retrieval
-
-**[3D document library with RAG](https://github.com/hugosanchezcarmona1-ops/biblioteca-3d-rag).** The application combines visual document browsing with semantic search and summary export using FastAPI, ChromaDB and Sentence Transformers.
-
-Before tuning a generated answer, I would check whether retrieval found the right source. In my [evaluation example](examples.py), the expected documents for three queries rank first, second and third. With a cutoff of two, recall is 2/3 and mean reciprocal rank is (1 + 0.5 + 0)/3 = 0.5. These are illustrative rankings, not benchmarks for the live system.
-
-**[Interview preparation app](https://hugosanchezcarmona1-ops.github.io/donde-lo-demuestras/).** The Spanish-language app compares a CV with a job posting and turns skill claims into interview questions. Choose **Probar con un ejemplo ficticio** to try it without uploading personal data. [Source and offline version](https://github.com/hugosanchezcarmona1-ops/donde-lo-demuestras).
+More public work includes the [3D library source](https://github.com/hugosanchezcarmona1-ops/biblioteca-3d-rag), [CSV catalog validator](https://github.com/hugosanchezcarmona1-ops/digitalfutureia-control-catalogos) and [Spanish interview app](https://hugosanchezcarmona1-ops.github.io/donde-lo-demuestras/).
 
 ## Run locally
 
-Python 3.9+ with SQLite 3.25+. No third-party packages required.
+Use Python 3.9+, SQLite 3.25+ and Node.js 20+. The core tests require no third-party packages.
 
 ```sh
+python3 -m unittest
+node --test tests/*.test.mjs
+python3 campaign.py research/brief.txt --lang es
+python3 inbox.py
 python3 examples.py
-python3 -m unittest -v
+node research/report.mjs
+python3 -m http.server 8000 --directory docs --bind 127.0.0.1
 ```
 
-Private projects are described at a functional level. Their source code, records and credentials remain private.
+Open [the English site locally](http://127.0.0.1:8000/en/). The [technical guide](research/README.md) covers reproducing model scores, regenerating the site and running interface checks.
